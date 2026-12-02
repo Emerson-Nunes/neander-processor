@@ -2,3 +2,44 @@
 xcelium.d/
 xrun.history
 xrun.log
+xrun.key
+*.sdf.X
+logs/genus_work/
+*.shm/
+.simvision/
+waves.shm/
+
+# Ondas
+*.vcd
+*.wdb
+*.fsdb
+
+# Vivado: arquivos gerados
+.Xil/
+*.jou
+vivado*.log
+vivado*.str
+proj_*/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.runs/
+
+# Genus: arquivos gerados
+genus.cmd*
+genus.log*
+fv/
+
+# Arquivos aguardando exclusão manual
+_para_apagar/
+
+.gitignore
+
+scripts/
+
+min_area_pfile.tmp
+informacoes.md
+SPEC_estado_e_proximos_passos.md
+vivado*
+docs/diagrama_blocos.md

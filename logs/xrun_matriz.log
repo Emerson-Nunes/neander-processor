@@ -1,0 +1,52 @@
+TOOL:	xrun(64)	24.09-s001: Started on Nov 19, 2026 at 09:51:40 -03
+xrun
+	-64bit
+	-nocopyright
+	-access +rwc
+	-timescale 1ns/1ps
+	rtl/source/ac_reg.v
+	rtl/source/decode.v
+	rtl/source/mem.v
+	rtl/source/mpx.v
+	rtl/source/neander_cpu.v
+	rtl/source/neander_top.v
+	rtl/source/nz_reg.v
+	rtl/source/pc_reg.v
+	rtl/source/rdm_reg.v
+	rtl/source/rem_reg.v
+	rtl/source/ri_reg.v
+	rtl/source/ula.v
+	rtl/source/unidade_controle.v
+	rtl/tb/nome_instrucao.v
+	rtl/tb/tb_neander_matriz.v
+	-top tb_neander_matriz
+	-l logs/xrun_matriz.log
+	-gui
+xmsim: *W,NOMTDGUI: Multi-Threaded Dumping is disabled for interactive debug mode.
+
+-------------------------------------
+Relinquished control to SimVision...
+xcelium> 
+xcelium> source /tools/installs/XCELIUM2209/tools/xcelium/files/xmsimrc
+xcelium> database -open waves -into waves.shm -default
+Created default SHM database waves
+xcelium> probe -create -shm tb_neander_matriz.A tb_neander_matriz.B tb_neander_matriz.ac_out tb_neander_matriz.addr tb_neander_matriz.clk tb_neander_matriz.din tb_neander_matriz.dout tb_neander_matriz.halt tb_neander_matriz.i tb_neander_matriz.instr_name tb_neander_matriz.n_out tb_neander_matriz.pc_out tb_neander_matriz.rst tb_neander_matriz.time_step tb_neander_matriz.wr tb_neander_matriz.z_out
+Created probe 1
+xcelium> run
+ciclo   24: C[0][0] = 10 - 3 = 7  OK
+ciclo  154: C[0][1] = 25 - 40 = -15  OK
+ciclo  284: C[0][2] = 100 - 20 = 80  OK
+ciclo  414: C[1][0] = 40 - 15 = 25  OK
+ciclo  544: C[1][1] = 127 - 1 = 126  OK
+ciclo  674: C[1][2] = 90 - 20 = 70  OK
+ciclo  804: C[2][0] = 50 - 5 = 45  OK
+ciclo  934: C[2][1] = 33 - 50 = -17  OK
+ciclo 1064: C[2][2] = 8 - 1 = 7  OK
+Ciclos ate o HLT: 1170 | Tempo a 50 MHz: 23400 ns
+Instrucoes executadas: 153
+Total: 0 erro(s)
+Simulation complete via $finish(1) at time 23610 NS + 0
+./rtl/tb/tb_neander_matriz.v:108         $finish;
+xcelium> ^C
+xcelium> exit
+TOOL:	xrun(64)	24.09-s001: Exiting on Nov 19, 2026 at 09:56:33 -03  (total: 00:04:53)

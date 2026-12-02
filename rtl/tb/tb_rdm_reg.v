@@ -1,6 +1,6 @@
 `timescale 10 ns / 1ps
 
-module tb_rem_reg;
+module tb_rdm_reg;
     parameter WIDTH_DATA = 8;
     
     reg                   clk;

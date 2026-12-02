@@ -1,116 +1,137 @@
-# Processador Neander em Verilog (RTL)
+# Processador Neander em Verilog
 
-Implementação em Verilog do processador didático **Neander** (8 bits, acumulador), feita módulo a módulo, cada um com seu testbench, e simulada com o **Cadence Xcelium (`xrun`)**.
+Implementação do processador didático **Neander** (8 bits, acumulador, complemento de 2,
+memória de 256 × 8) com a instrução extra **SUB**, simulada no **Xcelium**, implementada no
+**Vivado** (Nexys A7-100T, `xc7a100tcsg324-1`) e sintetizada no **Genus** (biblioteca tsmc18).
 
-> **Estado atual:** projeto em andamento. O datapath (registradores, MUX e ULA), unidade de controle, decodificador estão implementados e testados. O módulo de memória ainda está em desenvolvimento**, e as pastas `asm/`, `mem/`, `scrips/`, `tb/` e `tools/` na raiz ainda estão em desenvolvimento.
-
-## Sobre o Neander
-
-Arquitetura simples usada no ensino de organização de computadores:
-
-- Dados e endereços de 8 bits, memória de 256 posições.
-- Um único registrador visível ao programador, o acumulador (AC).
-- Duas flags de condição: **N** (negativo) e **Z** (zero).
-- Contador de programa (PC) de 8 bits.
-- Conjunto de instruções clássico, adicionada a instrução `SUB`: `NOP, STA, LDA, ADD, OR, AND, NOT, JMP, JN, JZ, HLT`.
-
-## Estrutura de diretórios
+## Estrutura
 
 ```
 neander/
 ├── rtl/
-│   ├── source/        # módulos sintetizáveis (design)
-│   ├── tb/            # testbenches + logs de simulação (*_log.txt)
-│   └── tb_rem_reg.v   # arquivo vazio, duplicado de tb/tb_rem_reg.v
-├── asm/               # (vazio) programas em assembly do Neander
-├── mem/               # (vazio) imagens de memória
-├── scrips/            # (vazio) scripts de automação
-├── tb/                # (vazio) testbench de nível de sistema
-├── tools/             # (vazio) ferramentas (ex.: montador)
-└── .gitignore         # ignora xcelium.d/, xrun.log, xrun.history
+│   ├── source/      módulos sintetizáveis (um por arquivo)
+│   ├── tb/          testbenches (módulos e sistema)
+│   └── mem/         programas de teste antigos (p1..p5.hex, programa.hex)
+├── asm/             programas em assembly (sintaxe do Hidra): matriz.asm, mult.asm
+├── mem/             imagens de memória: <prog>.hex (Xcelium) e <prog>.coe (BRAM do Vivado)
+├── scripts/
+│   ├── run_xrun.sh        simulação sem atraso (Xcelium)
+│   ├── run_gate.sh        simulação com atraso (Xcelium, netlist do Vivado + SDF)
+│   ├── neander_asm.py     montador para conferir os bytes do Hidra (.asm -> .hex/.coe)
+│   ├── hex2coe.py         converte/compara .hex e .coe
+│   ├── vivado/            build.tcl (fluxo completo) e neander.xdc (50 MHz)
+│   └── genus/             synth.tcl e neander.sdc (síntese ASIC do neander_cpu)
+├── docs/            diagrama de blocos (Mermaid)
+├── logs/            logs das simulações e sínteses
+└── reports/         relatórios do Vivado e do Genus
 ```
-
-## Processo de criação
-
-O desenvolvimento segue a abordagem **bottom-up**: construir e validar cada bloco do datapath isoladamente, e só depois integrá-los sob uma unidade de controle.
-
-1. **Especificação**: partir da arquitetura do Neander (diagrama de blocos do livro de Arquitetura de Computadores) e identificar os blocos: `PC`, `REM`, `RDM`, `RI`, `AC`, `NZ`, `MUX`, `ULA`, `MEM` e `UC`.
-2. **Módulos parametrizados**: largura de dados em `WIDTH_DATA` (padrão 8) e de seleção da ULA em `WIDTH_SEL` (padrão 3).
-3. **Testbench por módulo**: cada módulo em `rtl/source/` tem um `tb_<modulo>.v` em `rtl/tb/`, com saída registrada em `<modulo>_log.txt`.
-4. **Simulação com `xrun`**: compila, elabora e simula; os artefatos gerados (`xcelium.d/`, `xrun.log`, `xrun.history`) são ignorados pelo Git.
-5. **Integração (pendente)**: `mem`, módulo de topo que conecta tudo.
-
-### Ordem seguida (conforme os arquivos existentes)
-
-| Etapa | Módulo | Status |
-|-------|--------|--------|
-| 1 | Registradores `ac_reg`, `rdm_reg`, `rem_reg`, `ri_reg` | ✅ implementado e com testbench |
-| 2 | `pc_reg` (com carga e incremento) | ✅ implementado e com testbench |
-| 3 | `nz_reg` (flags N e Z) | ✅ implementado e com testbench |
-| 4 | `mpx` (seleciona PC ou RDM para o REM) | ✅ implementado e com testbench |
-| 5 | `ula` | ✅ implementado e com testbench exaustivo |
-| 6 | `decod` (decodificador de instruções) | ✅ implementado e com testbench |
-| 7 | `mem` (memória 256x8) | ✅ implementado e com testbench |
-| 8 | `unidade_controle` (FSM de busca/decodificação/execução) | ✅ implementado e com testbench |
-| 9 | Módulo de topo + testbench de sistema + programas `.asm` | ⏳ em produção |
 
 ## Módulos (`rtl/source/`)
 
-| Módulo | Função | Portas principais |
-|--------|--------|-------------------|
-| `ac_reg` | Acumulador | `clk, rst, load, data_in, data_out` |
-| `rdm_reg` | Registrador de dados da memória | `clk, rst, load, data_in, data_out` |
-| `rem_reg` | Registrador de endereço da memória | `clk, rst, load, data_in, data_out` |
-| `ri_reg` | Registrador de instrução | `clk, rst, load, data_in, data_out` |
-| `pc_reg` | Contador de programa; `load` tem prioridade sobre `inc` | `clk, rst, inc, load, data_in, data_out` |
-| `nz_reg` | Guarda as flags N e Z. No reset, N=0 e Z=1 | `clk, rst, load, n_in, z_in, n_out, z_out` |
-| `mpx` | MUX 2:1 combinacional: `s1=0` seleciona `pc_out`, `s1=1` seleciona `rdm_out` | `s1, pc_out, rdm_out, data_out` |
-| `ula` | ULA combinacional com flags N e Z | `sel, x, y, result, n_flag, z_flag` |
+| Módulo | Função |
+|---|---|
+| `pc_reg` | Contador de programa (`load` tem prioridade sobre `inc`) |
+| `rem_reg`, `rdm_reg`, `ri_reg`, `ac_reg` | Registradores de 8 bits com carga |
+| `nz_reg` | Flags N e Z (reset: N=0, Z=1) |
+| `mpx` | MUX do REM: `s1=0` → PC, `s1=1` → dado da memória |
+| `ula` | `000` LDA (y), `001` ADD, `010` OR, `011` AND, `100` NOT, `101` SUB (x + ~y + 1) |
+| `decode` | Opcode → uma linha por instrução; HLT = `1111`; opcodes livres = NOP |
+| `unidade_controle` | Contador t0..t7: 4 ciclos (NOP, NOT, salto não tomado), 6 (salto tomado), 8 (STA, LDA, ADD, OR, AND, SUB); HLT trava em t3 |
+| `mem` | Memória síncrona 256 × 8 (modelo da BRAM, inicializada com `$readmemh`) |
+| `neander_cpu` | Núcleo (tudo menos a memória) |
+| `neander_top` | CPU + memória. Com o define `USE_BRAM_IP` usa o IP `blk_mem_gen_0` no lugar da `mem` |
 
-Todos os registradores são síncronos na borda de subida do clock, com reset síncrono de prioridade máxima, seguido de `load`.
+Todos os registradores usam reset assíncrono, ativo em 1.
 
-### Operações da ULA
+## Como rodar
 
-| `sel` | Operação | Resultado |
-|-------|----------|-----------|
-| `010` | LDA | `x` |
-| `011` | ADD | `x + y` |
-| `100` | OR | `x \| y` |
-| `101` | AND | `x & y` |
-| `110` | NOT | `~x` |
-| `111` | SUB | `x + ~y + 1` (complemento de 2) |
-| demais | | `0` |
+Todos os comandos são dados **a partir da pasta `neander/`**.
 
-- `z_flag = ~|result` (todos os bits zero).
-- `n_flag = result[MSB]`.
+### 1. Simulação sem atraso (Xcelium)
 
-## Verificação (`rtl/tb/`)
+```bash
+./scripts/run_xrun.sh matriz        # ou mult, ou instrucoes; acrescente "gui" para o SimVision
+```
 
-| Testbench | Estratégia |
-|-----------|------------|
-| `tb_ula` | Teste **exaustivo** de todas as combinações de `sel`, `x` e `y` (2^19). Compara com o modelo de referência e imprime `ERRO` e a contagem final. É o único testbench auto-verificável. |
-| `tb_pc_reg` | Varre todas as combinações de `load`, `inc` e `data_in`; saída via `$monitor`. |
-| `tb_nz_reg` | Varre todas as combinações de `load`, `n_in` e `z_in`. |
-| `tb_ac_reg`, `tb_rdm_reg`, `tb_rem_reg`, `tb_ri_reg`, `tb_mpx` | Estímulos de varredura com `$monitor`; inspeção manual do log. |
+Resultado esperado (fim de `logs/xrun_<prog>.log`):
 
-Os logs de cada execução ficam em `rtl/tb/*_log.txt`.
+| Programa | Saída |
+|---|---|
+| `matriz` | 9 linhas `ciclo ...: C[i][j] = ... OK`, `Ciclos ate o HLT: 1170`, `Instrucoes executadas: 153`, `Total: 0 erro(s)` |
+| `mult` | `Resultado: 12 x 10 = 120  OK`, `Ciclos ate o HLT: 644`, `Instrucoes executadas: 89`, `Total: 0 erro(s)` |
+| `instrucoes` | 11 linhas `MEM[..] = .. OK`, `AC final = 0a OK`, 270 ciclos, 38 instruções, `Total: 0 erro(s)` |
 
-## Como simular
+Outros valores na multiplicação: `./scripts/run_xrun.sh mult 5 -3`.
+Vários casos de uma vez (0×0, 10×0, 5×5, 5×9, 10×12, 9×14, 12×10, 5×−3, −4×6, −3×−2): `./scripts/run_mult_casos.sh`.
+Limite: o resultado precisa caber em 8 bits com sinal (−128 a 127); acima disso há estouro (ex.: 11×12 = 132 aparece como −124).
 
-Pré-requisito: Cadence Xcelium (testado com `xrun 24.09-s001`). A partir de `rtl/`:
+**Ver as ondas:** acrescente `gui` (ex.: `./scripts/run_xrun.sh mult gui`). Os testbenches
+trazem, no nível de cima (`tb_neander_<prog>`), cópias dos sinais do RTL com os mesmos nomes
+originais: `ac_out`, `pc_out`, `instr_name` (nome da instrução; mostre em ASCII), `time_step`
+(passo t0..t7), `addr`, `dout`, `din`, `wr`, `n_out`, `z_out`, além de `clk`, `rst` e `halt`.
+Na simulação com atraso (`run_gate.sh`, que define `NETLIST_SIM`) existem `ac_out`, `addr`, `dout`,
+`din`, `wr`, `pc_out` e `instr_name`; `time_step`, `z_out` e `n_out` só existem no RTL.
+
+Testbenches de módulo (a partir de `rtl/`):
 
 ```bash
 cd rtl
-
-# ULA (testbench auto-verificável)
-xrun -64bit +access+rwc -timescale 10ns/1ps source/ula.v tb/tb_ula.v | tee tb/ula_log.txt
-
-# Exemplo: contador de programa
-xrun -64bit +access+rwc -timescale 10ns/1ps source/pc_reg.v tb/tb_pc_reg.v | tee tb/pc_reg_log.txt
+xrun -64bit +access+rwc -timescale 10ns/1ps source/ula.v tb/tb_ula.v
 ```
 
-Para os demais, troque os arquivos pelo par `source/<modulo>.v` e `tb/tb_<modulo>.v`.
+Troque pelo par `source/<modulo>.v` + `tb/tb_<modulo>.v` (`decode`, `mem`, `mpx`,
+`unidade_controle`, registradores). Os testes `ula`, `decode`, `mem`, `mpx` e
+`unidade_controle` terminam com a contagem de erros (esperado: 0).
 
+### 2. Vivado: BRAM, síntese, implementação e simulação com atraso
 
-Autor:
-Emerson Nunes
+```bash
+vivado -mode batch -source scripts/vivado/build.tcl -tclargs mult   # ou matriz, ou instrucoes
+```
+
+Cria o projeto em `vivado/proj_<prog>/` com o IP *Block Memory Generator* inicializado pelo
+`mem/<prog>.coe`. Ele roda a simulação comportamental, a síntese, a implementação e a
+simulação pós-implementação com atraso, e grava em `reports/vivado_<prog>/` os arquivos
+`utilization.rpt`, `timing_summary.rpt`, `power.rpt`, a netlist com SDF e os logs `xsim_*.log`.
+
+No Vivado o testbench roda com o define `TIMING_SIM`: confere o resultado só pelas portas
+(`ac_out` e `halt`), porque a netlist não tem mais a hierarquia interna.
+
+### 3. Simulação com atraso no Xcelium (netlist do Vivado + SDF)
+
+```bash
+./scripts/run_gate.sh mult           # depois do build.tcl do mesmo programa; "gui" abre o SimVision
+```
+
+Resultado esperado: o mesmo da simulação sem atraso (mult 120 em 644 ciclos, matriz 9 voltas OK
+em 1170 ciclos, instrucoes AC final 0a em 270 ciclos), `Total: 0 erro(s)` e nenhuma
+`Timing violation`.
+
+> **Por que não a simulação com atraso do próprio Vivado (xsim)?** No Vivado 2024.2 o xsim não
+> aplica o atraso do fio de relógio aos flip-flops cujo nome tem colchetes (`time_step_reg[0]`,
+> `data_out_reg[3]`...), mas aplica aos de nome simples (`z_out_reg`, `halt_flag_reg`). Isso cria
+> uma diferença artificial de ~1,8 ns entre eles e a flag Z perde escritas (mult termina com 72, a
+> matriz não chega ao HLT). A mesma netlist com o mesmo SDF no Xcelium funciona, e o
+> `report_timing_summary` fecha setup e hold, então o problema é do simulador, não do circuito.
+
+### 4. Genus (síntese ASIC do núcleo)
+
+```bash
+genus -batch -files scripts/genus/synth.tcl
+```
+
+Sintetiza o `neander_cpu` (sem a memória, que num ASIC seria uma macro de SRAM) com a
+biblioteca `slow.lib` (tsmc18). Ajuste `LIB_DIR` no topo do script. Gera `reports/genus/`
+com `area.rpt`, `gates.rpt`, `timing.rpt`, `power.rpt`, a netlist e o SDF.
+
+### 5. Programas
+
+Os `.asm` seguem a sintaxe do Hidra (máquina AHMES, que tem o SUB = 70h). Para conferir
+os bytes ou regenerar `.hex`/`.coe`:
+
+```bash
+python3 scripts/neander_asm.py asm/mult.asm mem/mult
+python3 scripts/hex2coe.py --comparar mem/mult.hex mem/mult.coe
+```
+
+Autor: Emerson Nunes

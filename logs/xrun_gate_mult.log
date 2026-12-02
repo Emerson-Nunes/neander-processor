@@ -1,0 +1,38 @@
+TOOL:	xrun(64)	24.09-s001: Started on Nov 19, 2026 at 09:56:35 -03
+xrun
+	-64bit
+	-nocopyright
+	-access +rwc
+	-timescale 1ns/1ps
+	+define+TIMING_SIM
+	+define+NETLIST_SIM
+	+define+XIL_TIMING
+	neander_top_timesim.v
+	/tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/glbl.v
+	/home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/nome_instrucao.v
+	/home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/tb_neander_mult.v
+	-y /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims
+	+libext+.v
+	-top tb_neander_mult
+	-top glbl
+	-l /home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/logs/xrun_gate_mult.log
+	-gui
+xmsim: *W,NOMTDGUI: Multi-Threaded Dumping is disabled for interactive debug mode.
+
+-------------------------------------
+Relinquished control to SimVision...
+xcelium> 
+xcelium> source /tools/installs/XCELIUM2209/tools/xcelium/files/xmsimrc
+xcelium> database -open waves -into waves.shm -default
+Created default SHM database waves
+xcelium> probe -create -shm tb_neander_mult.ac_out tb_neander_mult.addr tb_neander_mult.ciclos tb_neander_mult.clk tb_neander_mult.din tb_neander_mult.dout tb_neander_mult.esperado tb_neander_mult.halt tb_neander_mult.instr_name tb_neander_mult.instrucoes tb_neander_mult.pc_out tb_neander_mult.resultado tb_neander_mult.rst tb_neander_mult.wr
+Created probe 1
+xcelium> run
+Resultado: 12 x 10 = 120  OK
+Ciclos ate o HLT: 644 | Tempo a 50 MHz: 12880 ns
+Total: 0 erro(s)
+Simulation complete via $finish(1) at time 13100235 PS + 0
+/home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/tb_neander_mult.v:93         $finish;
+xcelium> ^C
+xcelium> exit
+TOOL:	xrun(64)	24.09-s001: Exiting on Nov 19, 2026 at 10:09:15 -03  (total: 00:12:40)

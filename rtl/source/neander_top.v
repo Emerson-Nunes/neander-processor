@@ -28,6 +28,14 @@ module neander_top #(
         .halt(halt), .ac_out(ac_out)
     );
 
+    // No Vivado (define USE_BRAM_IP) a memória é o IP Block Memory Generator,
+    // inicializado pelo .coe; no Xcelium é o modelo comportamental mem.v
+`ifdef USE_BRAM_IP
+    blk_mem_gen_0 mem_dut (
+        .clka(clk), .ena(rd | wr), .wea(wr),
+        .addra(addr), .dina(din), .douta(dout)
+    );
+`else
     mem #(
         .WIDTH_DATA(WIDTH_DATA), .WIDTH_ADDR(WIDTH_ADDR),
         .INIT_FILE(INIT_FILE)
@@ -35,5 +43,6 @@ module neander_top #(
         .clk(clk), .rd(rd), .wr(wr),
         .addr(addr), .din(din), .dout(dout)
     );
+`endif
 
 endmodule

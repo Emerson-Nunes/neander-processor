@@ -1,0 +1,73 @@
+TOOL:	xrun(64)	24.09-s001: Started on Nov 18, 2026 at 15:31:42 -03
+xrun
+	-64bit
+	-nocopyright
+	-access +rwc
+	-timescale 1ns/1ps
+	rtl/source/ac_reg.v
+	rtl/source/decode.v
+	rtl/source/mem.v
+	rtl/source/mpx.v
+	rtl/source/neander_cpu.v
+	rtl/source/neander_top.v
+	rtl/source/nz_reg.v
+	rtl/source/pc_reg.v
+	rtl/source/rdm_reg.v
+	rtl/source/rem_reg.v
+	rtl/source/ri_reg.v
+	rtl/source/ula.v
+	rtl/source/unidade_controle.v
+	rtl/tb/nome_instrucao.v
+	rtl/tb/tb_neander_mult.v
+	-top tb_neander_mult
+	-l logs/xrun_mult.log
+	-gui
+Recompiling... reason: file './rtl/tb/tb_neander_mult.v' is newer than expected.
+	expected: Wed Nov 18 15:19:08 2026
+	actual:   Wed Nov 18 15:31:36 2026
+file: rtl/tb/tb_neander_mult.v
+	module worklib.tb_neander_mult:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_neander_mult
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.tb_neander_mult:v <0x2318d881>
+			streams:  20, words: 11019
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                15      15
+		Registers:              42      42
+		Scalar wires:           48       -
+		Vectored wires:         18       -
+		Always blocks:          14      14
+		Initial blocks:          8       8
+		Cont. assignments:      11      24
+		Pseudo assignments:      4       -
+		Process Clocks:          8       2
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_neander_mult:v
+xmsim: *W,NOMTDGUI: Multi-Threaded Dumping is disabled for interactive debug mode.
+
+-------------------------------------
+Relinquished control to SimVision...
+xcelium> 
+xcelium> source /tools/installs/XCELIUM2209/tools/xcelium/files/xmsimrc
+xcelium> database -open waves -into waves.shm -default
+Created default SHM database waves
+xcelium> probe -create -shm tb_neander_mult.ac_out tb_neander_mult.addr tb_neander_mult.clk tb_neander_mult.din tb_neander_mult.dout tb_neander_mult.halt tb_neander_mult.instr_name tb_neander_mult.n_out tb_neander_mult.pc_out tb_neander_mult.rst tb_neander_mult.time_step tb_neander_mult.wr tb_neander_mult.z_out
+Created probe 1
+xcelium> run
+Resultado: 12 x 10 = 120  OK
+Ciclos ate o HLT: 644 | Tempo a 50 MHz: 12880 ns
+Instrucoes executadas: 89
+Total: 0 erro(s)
+Simulation complete via $finish(1) at time 13090 NS + 0
+./rtl/tb/tb_neander_mult.v:88         $finish;
+xcelium> ^C
+xcelium> exit
+TOOL:	xrun(64)	24.09-s001: Exiting on Nov 18, 2026 at 16:19:23 -03  (total: 00:47:41)

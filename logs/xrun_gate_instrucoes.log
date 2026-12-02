@@ -1,0 +1,116 @@
+TOOL:	xrun(64)	24.09-s001: Started on Nov 18, 2026 at 17:50:25 -03
+xrun
+	-64bit
+	-nocopyright
+	-access +rwc
+	-timescale 1ns/1ps
+	+define+TIMING_SIM
+	+define+NETLIST_SIM
+	+define+XIL_TIMING
+	neander_top_timesim.v
+	/tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/glbl.v
+	/home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/nome_instrucao.v
+	/home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/tb_neander_instrucoes.v
+	-y /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims
+	+libext+.v
+	-top tb_neander_instrucoes
+	-top glbl
+	-l /home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/logs/xrun_gate_instrucoes.log
+file: neander_top_timesim.v
+`define XIL_TIMING
+                  |
+xmvlog: *W,MACNDF (neander_top_timesim.v,15|18): The text macro 'XIL_TIMING' has also been defined on the command line using the -DEFINE command line option.  The compiler will ignore the definition found in the Verilog source code.
+file: /home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/nome_instrucao.v
+	module worklib.nome_instrucao:v
+		errors: 0, warnings: 0
+file: /home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/tb_neander_instrucoes.v
+	module worklib.tb_neander_instrucoes:v
+		errors: 0, warnings: 0
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 1
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+		Caching library 'unisims' ....... Done
+	Top level design units:
+		tb_neander_instrucoes
+		glbl
+	Reading SDF file from location "neander_top_timesim.sdf"
+	Annotating SDF timing data:
+		Compiled SDF file:     neander_top_timesim.sdf.X
+		Log file:              
+		Backannotation scope:  tb_neander_instrucoes.dut
+		Configuration file:    
+		MTM control:           TOOL_CONTROL
+		Scale factors:         
+		Scale type:            
+	Annotation completed successfully...
+	SDF statistics: 
+		 No. of Pathdelays = 979     	 No. of Disabled Pathdelays = 0        Annotated = 66.70% (653/979) 
+		 No. of Tchecks    = 820     	 No. of Disabled Tchecks    = 0        Annotated = 30.00% (246.00/820) 
+
+				        Total(T) 	   Disabled(D) 	    Annotated(A)	  Percentage(A/(T-D))
+
+		Path Delays 	           979	             0	               653	                 66.70
+
+		$period     	            88	             0	                 7	                  7.95
+
+		$width      	           168	             0	                10	                  5.95
+
+		$recrem     	           164	             0	             41.00	                 25.00
+		   $recovery	           164	             0	                41	                 25.00
+		    $removal	           164	             0	                41	                 25.00
+
+		$setuphold  	           400	             0	            188.00	                 47.00
+		      $setup	           400	             0	               188	                 47.00
+		       $hold	           400	             0	               188	                 47.00
+
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.nome_instrucao:v <0x479e85bf>
+			streams:   1, words:   637
+		worklib.tb_neander_instrucoes:v <0x4f5a9b9d>
+			streams:  19, words: 14160
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                     Instances  Unique
+		Modules:                   173      33
+		UDPs:                       28       2
+		Primitives:                258       5
+		Timing outputs:            215      54
+		Registers:               1,015     327
+		Scalar wires:            1,289       -
+		Expanded wires:            218      24
+		Vectored wires:             50       -
+		Always blocks:             242      64
+		Initial blocks:            437      94
+		Cont. assignments:         353      91
+		Pseudo assignments:        365       -
+		Timing checks:           2,008     289
+		Interconnect:              663     162
+		Delayed tcheck signals:    244     155
+		Process Clocks:             86      86
+		Simulation timescale:      1ps
+	Writing initial simulation snapshot: worklib.tb_neander_instrucoes:v
+Loading snapshot worklib.tb_neander_instrucoes:v .................... Done
+xcelium> source /tools/installs/XCELIUM2209/tools/xcelium/files/xmsimrc
+xcelium> run
+MEM[90] = 16  OK
+MEM[91] = 02  OK
+MEM[92] = 0e  OK
+MEM[93] = 08  OK
+MEM[94] = f3  OK
+MEM[95] = 01  OK
+MEM[96] = 02  OK
+MEM[97] = 01  OK
+MEM[98] = 0a  OK
+MEM[99] = 0a  OK
+MEM[9f] = 00  OK
+AC final = 0a  OK
+Ciclos ate o HLT: 270 | Tempo a 50 MHz: 5400 ns
+Total: 0 erro(s)
+Simulation complete via $finish(1) at time 5620235 PS + 0
+/home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/tb_neander_instrucoes.v:107         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s001: Exiting on Nov 18, 2026 at 17:50:25 -03  (total: 00:00:00)

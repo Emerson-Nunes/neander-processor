@@ -1,0 +1,59 @@
+TOOL:	xrun(64)	24.09-s001: Started on Nov 18, 2026 at 13:35:01 -03
+xrun
+	-64bit
+	-nocopyright
+	-access +rwc
+	-timescale 1ns/1ps
+	rtl/source/ac_reg.v
+	rtl/source/decode.v
+	rtl/source/mem.v
+	rtl/source/mpx.v
+	rtl/source/neander_cpu.v
+	rtl/source/neander_top.v
+	rtl/source/nz_reg.v
+	rtl/source/pc_reg.v
+	rtl/source/rdm_reg.v
+	rtl/source/rem_reg.v
+	rtl/source/ri_reg.v
+	rtl/source/ula.v
+	rtl/source/unidade_controle.v
+	rtl/tb/nome_instrucao.v
+	rtl/tb/tb_neander_mult.v
+	-top tb_neander_mult
+	-defparam tb_neander_mult.A=10
+	-defparam tb_neander_mult.B=0
+	-l logs/xrun_mult_10x0.log
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_neander_mult
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.tb_neander_mult:v <0x7ee8a65b>
+			streams:  20, words: 10984
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                15      15
+		Registers:              42      42
+		Scalar wires:           48       -
+		Vectored wires:         18       -
+		Always blocks:          14      14
+		Initial blocks:          8       8
+		Cont. assignments:      11      24
+		Pseudo assignments:      4       -
+		Process Clocks:          8       2
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_neander_mult:v
+Loading snapshot worklib.tb_neander_mult:v .................... Done
+xcelium> source /tools/installs/XCELIUM2209/tools/xcelium/files/xmsimrc
+xcelium> run
+Resultado: 10 x 0 = 0  OK
+Ciclos ate o HLT: 66 | Tempo a 50 MHz: 1320 ns
+Instrucoes executadas: 9
+Total: 0 erro(s)
+Simulation complete via $finish(1) at time 1530 NS + 0
+./rtl/tb/tb_neander_mult.v:88         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s001: Exiting on Nov 18, 2026 at 13:35:01 -03  (total: 00:00:00)

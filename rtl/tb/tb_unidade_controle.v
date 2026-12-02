@@ -2,7 +2,6 @@
 
 module tb_unidade_controle;
 
-    parameter QTD_INST = 11;
     parameter WIDTH_ULA = 3;
     parameter WIDTH_TIME = 3;
 
@@ -15,7 +14,7 @@ module tb_unidade_controle;
     wire [WIDTH_TIME-1:0] time_step;
 
     unidade_controle #(
-        .QTD_INST(QTD_INST), .WIDTH_ULA(WIDTH_ULA), .WIDTH_TIME(WIDTH_TIME)
+        .WIDTH_ULA(WIDTH_ULA), .WIDTH_TIME(WIDTH_TIME)
     ) dut (
         .clk(clk), .rst(rst), .n_in(n_in), .z_in(z_in),
         .nop(nop), .sta(sta), .lda(lda), .add(add),

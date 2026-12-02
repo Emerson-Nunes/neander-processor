@@ -9,12 +9,12 @@ module tb_ula;
     wire                  n_flag;
     wire                  z_flag;
 
-    localparam [WIDTH_SEL-1:0] LDA = 3'b010,
-                               ADD = 3'b011,
-                               OR  = 3'b100,
-                               AND = 3'b101,
-                               NOT = 3'b110,
-                               SUB = 3'b111;
+    localparam [WIDTH_SEL-1:0] LDA = 3'b000,
+                               ADD = 3'b001,
+                               OR  = 3'b010,
+                               AND = 3'b011,
+                               NOT = 3'b100,
+                               SUB = 3'b101;
 
     ula #(
         .WIDTH_SEL(WIDTH_SEL),.WIDTH_DATA(WIDTH_DATA)
@@ -45,7 +45,7 @@ module tb_ula;
             // Uma variável auxiliar recebe o resultado booleano da comparação
             // Entre o valor do resultado e da operação original
             case (sel)
-                LDA:     ocorreu_erro = (result != (x));
+                LDA:     ocorreu_erro = (result != (y));
                 ADD:     ocorreu_erro = (result != (x + y));
                 OR:      ocorreu_erro = (result != (x | y));
                 AND:     ocorreu_erro = (result != (x & y));
@@ -56,9 +56,9 @@ module tb_ula;
 
             // Comparações entre os valores atuais e os valores corretos
             // das flag Z e N
-            if ((~(|result)) && (~z_flag))
+            if (z_flag !== (result == {WIDTH_DATA{1'b0}}))
                 ocorreu_erro = 1;
-            if ((result[WIDTH_DATA-1] == 1'b1) && (~n_flag))
+            if (n_flag !== result[WIDTH_DATA-1])
                 ocorreu_erro = 1;
 
             // Verifica se ocorreu erro nessa iteração

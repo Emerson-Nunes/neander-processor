@@ -1,0 +1,309 @@
+TOOL:	xrun(64)	24.09-s001: Started on Nov 19, 2026 at 10:09:21 -03
+xrun
+	-64bit
+	-nocopyright
+	-access +rwc
+	-timescale 1ns/1ps
+	+define+TIMING_SIM
+	+define+NETLIST_SIM
+	+define+XIL_TIMING
+	neander_top_timesim.v
+	/tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/glbl.v
+	/home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/nome_instrucao.v
+	/home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/tb_neander_mult.v
+	-y /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims
+	+libext+.v
+	-top tb_neander_mult
+	-top glbl
+	-defparam tb_neander_mult.A=9
+	-defparam tb_neander_mult.B=9
+	-l /home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/logs/xrun_gate_mult_9x9.log
+	-gui
+file: neander_top_timesim.v
+`define XIL_TIMING
+                  |
+xmvlog: *W,MACNDF (neander_top_timesim.v,15|18): The text macro 'XIL_TIMING' has also been defined on the command line using the -DEFINE command line option.  The compiler will ignore the definition found in the Verilog source code.
+	module worklib.ac_reg:v
+		errors: 0, warnings: 0
+	module worklib.blk_mem_gen_0:v
+		errors: 0, warnings: 0
+	module worklib.neander_cpu:v
+		errors: 0, warnings: 0
+	module worklib.neander_top:v
+		errors: 0, warnings: 0
+	module worklib.nz_reg:v
+		errors: 0, warnings: 0
+	module worklib.pc_reg:v
+		errors: 0, warnings: 0
+	module worklib.rdm_reg:v
+		errors: 0, warnings: 0
+	module worklib.rem_reg:v
+		errors: 0, warnings: 0
+	module worklib.ri_reg:v
+		errors: 0, warnings: 0
+	module worklib.ula:v
+		errors: 0, warnings: 0
+	module worklib.unidade_controle:v
+		errors: 0, warnings: 0
+		errors: 0, warnings: 0
+		errors: 0, warnings: 0
+		errors: 0, warnings: 0
+		errors: 0, warnings: 0
+		errors: 0, warnings: 0
+		errors: 0, warnings: 0
+	module worklib.glbl:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/glbl.v
+file: /home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/nome_instrucao.v
+	module worklib.nome_instrucao:v
+		errors: 0, warnings: 0
+file: /home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/tb_neander_mult.v
+	module worklib.tb_neander_mult:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/FDCE.v
+	module unisims.FDCE:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/LUT2.v
+	module unisims.LUT2:v
+		errors: 0, warnings: 0
+	primitive unisims.x_lut2_mux4:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/OBUF.v
+	module unisims.OBUF:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/BUFG.v
+	module unisims.BUFG:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/IBUF.v
+	module unisims.IBUF:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/FDPE.v
+	module unisims.FDPE:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/LUT4.v
+	module unisims.LUT4:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/LUT5.v
+	module unisims.LUT5:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/LUT6.v
+	module unisims.LUT6:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/CARRY4.v
+	module unisims.CARRY4:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/LUT3.v
+	module unisims.LUT3:v
+		errors: 0, warnings: 0
+	primitive unisims.x_lut3_mux8:v
+		errors: 0, warnings: 0
+file: /tools/installs/Xilinx/Vivado/2024.2/data/verilog/src/unisims/RAMB18E1.v
+	module unisims.RAMB18E1:v
+		errors: 0, warnings: 0
+	module unisims.RB18_INTERNAL_VLOG:v
+		errors: 0, warnings: 0
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 1
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+		Caching library 'unisims' ....... Done
+	Top level design units:
+		tb_neander_mult
+		glbl
+	Reading SDF file from location "neander_top_timesim.sdf"
+	Annotating SDF timing data:
+		Compiled SDF file:     neander_top_timesim.sdf.X
+		Log file:              
+		Backannotation scope:  tb_neander_mult.dut
+		Configuration file:    
+		MTM control:           TOOL_CONTROL
+		Scale factors:         
+		Scale type:            
+	Annotation completed successfully...
+	SDF statistics: 
+		 No. of Pathdelays = 979     	 No. of Disabled Pathdelays = 0        Annotated = 66.70% (653/979) 
+		 No. of Tchecks    = 820     	 No. of Disabled Tchecks    = 0        Annotated = 30.00% (246.00/820) 
+
+				        Total(T) 	   Disabled(D) 	    Annotated(A)	  Percentage(A/(T-D))
+
+		Path Delays 	           979	             0	               653	                 66.70
+
+		$period     	            88	             0	                 7	                  7.95
+
+		$width      	           168	             0	                10	                  5.95
+
+		$recrem     	           164	             0	             41.00	                 25.00
+		   $recovery	           164	             0	                41	                 25.00
+		    $removal	           164	             0	                41	                 25.00
+
+		$setuphold  	           400	             0	            188.00	                 47.00
+		      $setup	           400	             0	               188	                 47.00
+		       $hold	           400	             0	               188	                 47.00
+
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.nome_instrucao:v <0x479e85bf>
+			streams:   1, words:   637
+		worklib.unidade_controle:v <0x57cc1628>
+			streams:   1, words:   394
+		worklib.ula:v <0x12cc0d2f>
+			streams:   1, words:   534
+		worklib.neander_cpu:v <0x4c6ddf74>
+			streams:   0, words:     0
+			streams:   1, words:   855
+		worklib.tb_neander_mult:v <0x09a02938>
+			streams:  15, words:  9548
+		worklib.neander_top:v <0x2896b662>
+			streams:   1, words:   175
+		worklib.glbl:v <0x14fcce15>
+			streams:  12, words:  3364
+		unisims.LUT6:v <0x6ecd5c71>
+			streams:   4, words: 35298
+		unisims.LUT6:v <0x7dfc8966>
+			streams:   4, words: 35298
+		unisims.LUT6:v <0x71196e30>
+			streams:   4, words: 35298
+		unisims.LUT2:v <0x746db849>
+			streams:   6, words:   888
+		unisims.LUT5:v <0x284b4d1f>
+			streams:   5, words: 20501
+		unisims.LUT6:v <0x7c969769>
+			streams:   4, words: 35298
+		unisims.FDCE:v <0x7e984101>
+			streams:  23, words: 10626
+		unisims.LUT5:v <0x195b0e5b>
+			streams:   5, words: 20501
+		unisims.LUT3:v <0x061ed330>
+			streams:  10, words:  1420
+		unisims.LUT5:v <0x1fe62337>
+			streams:   5, words: 20501
+		unisims.LUT5:v <0x0fc5571e>
+			streams:   5, words: 20501
+		unisims.LUT6:v <0x3bbd1e0f>
+			streams:   4, words: 35298
+		unisims.LUT5:v <0x3db00673>
+			streams:   5, words: 20501
+		unisims.LUT2:v <0x7d2d57dd>
+			streams:   6, words:   888
+		unisims.LUT3:v <0x41d22473>
+			streams:  10, words:  1423
+		unisims.LUT3:v <0x5584ddb1>
+			streams:  10, words:  1423
+		unisims.CARRY4:v <0x6bb48db6>
+			streams:   7, words:  1554
+		unisims.LUT6:v <0x1291b70e>
+			streams:   4, words: 35298
+		unisims.LUT6:v <0x57a72eea>
+			streams:   4, words: 35272
+		unisims.LUT6:v <0x3bbbfdab>
+			streams:   4, words: 35284
+		unisims.LUT6:v <0x4c2e89a4>
+			streams:   4, words: 35298
+		unisims.LUT4:v <0x0aaee042>
+			streams:   4, words:  8904
+		unisims.LUT6:v <0x474d14da>
+			streams:   4, words: 35298
+		unisims.LUT6:v <0x0272c083>
+			streams:   4, words: 35298
+		unisims.LUT6:v <0x4e249ba6>
+			streams:   4, words: 35298
+		unisims.LUT6:v <0x7111108a>
+			streams:   4, words: 35284
+		unisims.LUT6:v <0x02c4a10c>
+			streams:   4, words: 35284
+		unisims.LUT4:v <0x32aafe4d>
+			streams:   4, words:  8904
+		unisims.LUT4:v <0x1af12707>
+			streams:   4, words:  8904
+		unisims.LUT4:v <0x48e11fa0>
+			streams:   4, words:  8901
+		unisims.LUT4:v <0x14f2d904>
+			streams:   4, words:  8901
+		unisims.LUT4:v <0x5fa512de>
+			streams:   4, words:  8904
+		unisims.LUT6:v <0x38d9a8c7>
+			streams:   4, words: 35275
+		unisims.LUT6:v <0x11c9c24d>
+			streams:   4, words: 35298
+		unisims.LUT6:v <0x05a84803>
+			streams:   4, words: 35298
+		unisims.LUT6:v <0x0f38382a>
+			streams:   4, words: 35298
+		unisims.LUT6:v <0x5e732065>
+			streams:   4, words: 35298
+		unisims.LUT5:v <0x7eef2704>
+			streams:   5, words: 20501
+		unisims.LUT5:v <0x09a89bfb>
+			streams:   5, words: 20507
+		unisims.LUT4:v <0x64514382>
+			streams:   4, words:  8904
+		unisims.LUT4:v <0x06ec9abb>
+			streams:   4, words:  8904
+		unisims.LUT6:v <0x54822797>
+			streams:   4, words: 35298
+		unisims.LUT5:v <0x19d8a891>
+			streams:   5, words: 20501
+		unisims.LUT4:v <0x2acbf415>
+			streams:   4, words:  8904
+		unisims.FDPE:v <0x3ab3e563>
+			streams:  23, words: 10670
+		unisims.LUT2:v <0x6c23b91c>
+			streams:   6, words:   888
+		unisims.LUT2:v <0x4f5eeec5>
+			streams:   6, words:   891
+		unisims.FDCE:v <0x26168b9c>
+			streams:  23, words: 10626
+		unisims.RB18_INTERNAL_VLOG:v <0x4ac4587d>
+			streams: 100, words: 226936
+		unisims.RAMB18E1:v <0x331a3403>
+			streams:  68, words: 20105
+		unisims.OBUF:v <0x6bfaed1c>
+			streams:   2, words:  1457
+		unisims.IBUF:v <0x08ad8c4d>
+			streams:   1, words:  1320
+		unisims.BUFG:v <0x3a7707c1>
+			streams:   0, words:     0
+		unisims.OBUF:v <0x2464fad4>
+			streams:   2, words:  1457
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                     Instances  Unique
+		Modules:                   173      33
+		UDPs:                       28       2
+		Primitives:                258       5
+		Timing outputs:            215      54
+		Registers:               1,012     324
+		Scalar wires:            1,289       -
+		Expanded wires:            218      24
+		Vectored wires:             50       -
+		Always blocks:             241      63
+		Initial blocks:            434      91
+		Cont. assignments:         353      91
+		Pseudo assignments:        365       -
+		Timing checks:           2,008     289
+		Interconnect:              663     162
+		Delayed tcheck signals:    244     155
+		Process Clocks:             86      86
+		Simulation timescale:      1ps
+	Writing initial simulation snapshot: worklib.tb_neander_mult:v
+xmsim: *W,NOMTDGUI: Multi-Threaded Dumping is disabled for interactive debug mode.
+
+-------------------------------------
+Relinquished control to SimVision...
+xcelium> 
+xcelium> source /tools/installs/XCELIUM2209/tools/xcelium/files/xmsimrc
+xcelium> database -open waves -into waves.shm -default
+Created default SHM database waves
+xcelium> probe -create -shm tb_neander_mult.addr tb_neander_mult.clk tb_neander_mult.ac_out tb_neander_mult.din tb_neander_mult.dout tb_neander_mult.halt tb_neander_mult.instr_name tb_neander_mult.pc_out tb_neander_mult.rst tb_neander_mult.wr
+Created probe 1
+xcelium> run
+Resultado: 9 x 9 = 81  OK
+Ciclos ate o HLT: 586 | Tempo a 50 MHz: 11720 ns
+Total: 0 erro(s)
+Simulation complete via $finish(1) at time 11940235 PS + 0
+/home/CI_INO-18/Emerson/fernanda/praticas/pratica6/neander/rtl/tb/tb_neander_mult.v:93         $finish;
+xcelium> ^C
+xcelium> exit
+TOOL:	xrun(64)	24.09-s001: Exiting on Nov 19, 2026 at 10:15:51 -03  (total: 00:06:30)

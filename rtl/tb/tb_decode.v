@@ -28,7 +28,7 @@ module tb_decode;
                               JMP = 4'b1000,
                               JN  = 4'b1001,
                               JZ  = 4'b1010,
-                              HLT = 4'b1011;
+                              HLT = 4'b1111;
 
     decode #(
         .WIDTH_OP(WIDTH_OP)

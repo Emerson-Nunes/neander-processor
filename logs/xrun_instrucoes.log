@@ -1,0 +1,71 @@
+TOOL:	xrun(64)	24.09-s001: Started on Nov 18, 2026 at 13:35:00 -03
+xrun
+	-64bit
+	-nocopyright
+	-access +rwc
+	-timescale 1ns/1ps
+	rtl/source/ac_reg.v
+	rtl/source/decode.v
+	rtl/source/mem.v
+	rtl/source/mpx.v
+	rtl/source/neander_cpu.v
+	rtl/source/neander_top.v
+	rtl/source/nz_reg.v
+	rtl/source/pc_reg.v
+	rtl/source/rdm_reg.v
+	rtl/source/rem_reg.v
+	rtl/source/ri_reg.v
+	rtl/source/ula.v
+	rtl/source/unidade_controle.v
+	rtl/tb/nome_instrucao.v
+	rtl/tb/tb_neander_instrucoes.v
+	-top tb_neander_instrucoes
+	-l logs/xrun_instrucoes.log
+file: rtl/tb/tb_neander_instrucoes.v
+	module worklib.tb_neander_instrucoes:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_neander_instrucoes
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.tb_neander_instrucoes:v <0x5641fe5b>
+			streams:  23, words: 15136
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                15      15
+		Registers:              45      45
+		Scalar wires:           48       -
+		Vectored wires:         18       -
+		Always blocks:          15      15
+		Initial blocks:         10      10
+		Cont. assignments:      11      24
+		Pseudo assignments:      4       -
+		Process Clocks:          8       2
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_neander_instrucoes:v
+Loading snapshot worklib.tb_neander_instrucoes:v .................... Done
+xcelium> source /tools/installs/XCELIUM2209/tools/xcelium/files/xmsimrc
+xcelium> run
+MEM[90] = 16  OK
+MEM[91] = 02  OK
+MEM[92] = 0e  OK
+MEM[93] = 08  OK
+MEM[94] = f3  OK
+MEM[95] = 01  OK
+MEM[96] = 02  OK
+MEM[97] = 01  OK
+MEM[98] = 0a  OK
+MEM[99] = 0a  OK
+MEM[9f] = 00  OK
+AC final = 0a  OK
+Ciclos ate o HLT: 270 | Tempo a 50 MHz: 5400 ns
+Instrucoes executadas: 38
+Total: 0 erro(s)
+Simulation complete via $finish(1) at time 5610 NS + 0
+./rtl/tb/tb_neander_instrucoes.v:102         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s001: Exiting on Nov 18, 2026 at 13:35:00 -03  (total: 00:00:00)

@@ -3,7 +3,7 @@
 module tb_mem;
     parameter WIDTH_DATA = 8;
     parameter WIDTH_ADDR = 8;
-    parameter INIT_FILE  = "source/programa.hex";
+    parameter INIT_FILE  = "mem/programa.hex";
    
     reg                   clk;
     reg                   rd;
