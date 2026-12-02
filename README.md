@@ -126,12 +126,6 @@ com `area.rpt`, `gates.rpt`, `timing.rpt`, `power.rpt`, a netlist e o SDF.
 
 ### 5. Programas
 
-Os `.asm` seguem a sintaxe do Hidra (máquina AHMES, que tem o SUB = 70h). Para conferir
-os bytes ou regenerar `.hex`/`.coe`:
-
-```bash
-python3 scripts/neander_asm.py asm/mult.asm mem/mult
-python3 scripts/hex2coe.py --comparar mem/mult.hex mem/mult.coe
-```
+Os `.asm` seguem a sintaxe do Hidra (máquina AHMES, que tem o SUB = 70h).
 
 Autor: Emerson Nunes
